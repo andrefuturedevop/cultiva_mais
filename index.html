@@ -1,0 +1,214 @@
+<?php
+session_start();
+
+$logado   = isset($_SESSION['usuario_id']);
+$nomeUser = $_SESSION['usuario_nome'] ?? 'Visitante';
+?>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Cultiva+ • Gestão de Horta Comunitária</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Fonte Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Ícones -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <!-- CSS do projeto -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .header-icons {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+        .profile-btn,
+        .icon-btn {
+            background: none;
+            border: none;
+            padding: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .header-icons i {
+            color: #ffffff;
+            font-size: 1.3rem;
+        }
+        .icon-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Cabeçalho fixo -->
+<header class="header">
+    <a href="index.html" class="logo">
+        <i class='bx bx-leaf'></i>
+        <span>Cultiva+</span>
+    </a>
+
+    <nav class="navbar">
+        <a href="index.html" class="nav-link">Início</a>
+        <a href="feira.php" class="nav-link">Feira Virtual</a>
+        <a href="gestao_horta.php" class="nav-link">Gestão da Horta</a>
+        <a href="contato.php" class="nav-link">Contato</a>
+    </nav>
+
+    <div class="header-icons">
+        <!-- Perfil: JS decide se manda pro login ou não -->
+        <button
+            type="button"
+            class="profile-btn"
+            id="profileBtn"
+            data-logado="<?php echo $logado ? '1' : '0'; ?>"
+            title="<?php echo htmlspecialchars($nomeUser); ?>"
+        >
+            <i class='bx bx-user'></i>
+        </button>
+
+        <!-- Logout só aparece se estiver logado -->
+        <?php if ($logado): ?>
+            <form method="post" action="logout.php" style="margin:0;">
+                <button type="submit" class="icon-btn" title="Sair">
+                    <i class='bx bx-log-out'></i>
+                </button>
+            </form>
+        <?php endif; ?>
+
+        <!-- Carrinho -->
+        <a href="carrinho_redirect.php" class="icon-link" style="text-decoration:none;">
+            <i class='bx bx-cart'></i>
+        </a>
+    </div>
+</header>
+
+<!-- Seção principal (hero) -->
+<section class="home">
+    <div class="home-text">
+        <h5>Horta Comunitária Inteligente</h5>
+        <h1>Cultiva+: da horta à feira<br>em um só lugar</h1>
+        <h3>Organize tarefas, venda sua colheita e acompanhe tudo com relatórios simples.</h3>
+        <a href="feira.php" class="btn">Ver Feira Virtual</a>
+    </div>
+
+    <div class="home-img">
+        <img src="img/horta_principal.png" alt="Imagem da horta comunitária">
+    </div>
+</section>
+
+<section class="features">
+    <div class="feature-card">
+        <a href="plantio_organizado.php" class="feature-link">
+            <i class='bx bx-bowl-rice'></i>
+            <h3>Plantio Organizado</h3>
+            <p>Planeje o que plantar em cada canteiro, evitando desperdícios e faltas.</p>
+        </a>
+    </div>
+
+    <div class="feature-card">
+        <a href="irrigacao_controlada.php" class="feature-link">
+            <i class='bx bx-water'></i>
+            <h3>Irrigação Controlada</h3>
+            <p>Registre quem regou, quando e quais áreas receberam água.</p>
+        </a>
+    </div>
+
+    <div class="feature-card">
+        <a href="colheita_feira.php" class="feature-link">
+            <i class='bx bx-basket'></i>
+            <h3>Colheita e Feira</h3>
+            <p>Acompanhe a colheita e organize as vendas na feira comunitária.</p>
+        </a>
+    </div>
+</section>
+
+<section class="steps">
+    <h2>Como o Cultiva+ funciona</h2>
+    <p class="steps-subtitle">
+        Três passos simples para organizar a horta comunitária e a feira.
+    </p>
+
+    <div class="steps-grid">
+        <div class="step-card">
+            <span class="step-number">1</span>
+            <h3>Cadastrar hortas e membros</h3>
+            <p>Registre a horta, defina responsáveis e crie contas para administradores, membros e feirantes.</p>
+        </div>
+
+        <div class="step-card">
+            <span class="step-number">2</span>
+            <h3>Organizar tarefas e cultivos</h3>
+            <p>Planeje plantios, irrigação e colheitas, registrando atividades e uso de insumos nos canteiros.</p>
+        </div>
+
+        <div class="step-card">
+            <span class="step-number">3</span>
+            <h3>Vender e acompanhar resultados</h3>
+            <p>Cadastre produtos, receba pedidos da feira virtual e visualize relatórios de produção e vendas.</p>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-top">
+        <div class="footer-brand">
+            <div class="footer-logo">
+                <i class='bx bx-leaf'></i>
+                <span>Cultiva+</span>
+            </div>
+            <p>Plataforma de gestão e comercialização para hortas comunitárias, pensada para ser simples, acessível e colaborativa.</p>
+        </div>
+
+        <div class="footer-column">
+            <h4>Plataforma</h4>
+            <a href="sobre_cultiva.php">Sobre o Cultiva+</a>
+            <a href="feira.php">Feira Virtual</a>
+            <a href="gestao_horta.php">Gestão da Horta</a>
+        </div>
+
+        <div class="footer-column">
+            <h4>Ajuda</h4>
+            <a href="central_duvidas.php">Central de dúvidas</a>
+            <a href="contato.php">Fale conosco</a>
+            <a href="guia_feirantes.php">Guia rápido para feirantes</a>
+        </div>
+
+        <div class="footer-column">
+            <h4>Segurança e dados</h4>
+            <a href="politica_privacidade.php">Política de Privacidade</a>
+            <a href="termos_uso.php">Termos de Uso</a>
+            <a href="lgpd_cadastro.php">Seu cadastro e LGPD</a>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2025 Cultiva+. Todos os direitos reservados.</p>
+        <p>Dados de clientes protegidos conforme a Lei Geral de Proteção de Dados (LGPD - Lei nº 13.709/2018).</p>
+    </div>
+</footer>
+
+<script>
+// clique no botão de perfil: se não estiver logado, manda pro login
+document.addEventListener('DOMContentLoaded', function () {
+    const btn = document.getElementById('profileBtn');
+    if (!btn) return;
+
+    btn.addEventListener('click', function () {
+        const logado = btn.getAttribute('data-logado') === '1';
+        if (!logado) {
+            window.location.href = 'login.php';
+        }
+        // se estiver logado, não faz nada (só fica o ícone)
+    });
+});
+</script>
+
+</body>
+</html>
